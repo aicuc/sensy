@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>感官爽感 · 沉浸模拟馆</title>
+<meta name="description" content="基于感官爽感词库的 415 种沉浸式感官模拟：视觉、听觉、触觉、嗅觉、味觉、交互、空间与心理。" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="home" class="view">
+  <canvas id="home-bg"></canvas>
+  <header class="hero">
+    <div class="hero-kicker">SENSORY PLEASURE LEXICON · 沉浸模拟馆</div>
+    <h1 class="hero-title"><span>感官</span><span>爽感</span></h1>
+    <p class="hero-sub">把 <b id="count-total">415</b> 个感官词，做成点开就能「感到」的小世界。<br/>建议戴耳机，在电脑或手机上用手指 / 鼠标去碰它们。</p>
+    <div class="hero-actions">
+      <button id="btn-random" class="btn-primary">随机感受一个 ✦</button>
+      <label class="search"><input id="search" type="search" placeholder="搜索：散景、回甘、Q弹、心流……" autocomplete="off" /></label>
+    </div>
+  </header>
+  <nav id="sense-nav" class="sense-nav"></nav>
+  <main id="lexicon" class="lexicon"></main>
+  <footer class="foot">
+    <p>词条来自《感官爽感词库》（检索日期 2026-12-02）。“爽点”由术语含义与常见用途归纳，模拟仅为帮助理解的近似体验，偏好因人而异。</p>
+    <p>快捷键：体验页中 ← → 切换词条 · R 随机体验 · Esc 返回 · H 隐藏文字 · M 静音</p>
+  </footer>
+</div>
+
+<div id="exp" class="view hidden">
+  <div id="stage" class="stage"></div>
+  <div class="ui-layer" id="ui">
+    <div class="topbar">
+      <button class="ui-btn" id="btn-back" title="返回词库 (Esc)">← 词库</button>
+      <div class="crumb" id="crumb"></div>
+      <div class="top-right">
+        <button class="ui-btn" id="btn-rand-exp" title="随机感受一个 (R)">随机 ✦</button>
+        <button class="ui-btn" id="btn-text" title="隐藏/显示文字 (H)">文</button>
+        <button class="ui-btn" id="btn-mute" title="静音 (M)">声</button>
+      </div>
+    </div>
+    <button class="nav-arrow left" id="btn-prev" title="上一个 (←)">‹</button>
+    <button class="nav-arrow right" id="btn-next" title="下一个 (→)">›</button>
+    <section class="card" id="card">
+      <div class="card-meta"><span id="c-id"></span><span id="c-kind"></span></div>
+      <h2 id="c-zh"></h2>
+      <div class="c-en" id="c-en"></div>
+      <p class="c-desc" id="c-desc"></p>
+      <details class="c-note"><summary>辨析与适用边界</summary><p id="c-note"></p><p class="c-src" id="c-src"></p></details>
+    </section>
+    <div class="hint" id="hint"></div>
+    <div class="caption" id="caption"></div>
+  </div>
+  <div class="gate hidden" id="gate"><div><div class="gate-title" id="gate-title"></div><div class="gate-sub">点击任意处进入体验 · 建议戴耳机</div></div></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="scenes/visual-light.js"></script>
+<script src="scenes/visual-tech.js"></script>
+<script src="scenes/audio-space.js"></script>
+<script src="scenes/audio-music.js"></script>
+<script src="scenes/touch-interact.js"></script>
+<script src="scenes/smell.js"></script>
+<script src="scenes/taste.js"></script>
+<script src="scenes/space-mind.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
