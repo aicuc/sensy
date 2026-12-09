@@ -292,7 +292,7 @@ vec3 palette(float t, vec3 a, vec3 b, vec3 c, vec3 d){ return a + b*cos(TAU*(c*t
     canvas.className = 'scene-canvas';
     if (opt.z != null) canvas.style.zIndex = opt.z;
     scope.stage.appendChild(canvas);
-    const gl = canvas.getContext('webgl', { premultipliedAlpha: false, alpha: !!opt.alpha, antialias: false, preserveDrawingBuffer: false });
+    const gl = canvas.getContext('webgl', { premultipliedAlpha: false, alpha: !!opt.alpha, antialias: false, preserveDrawingBuffer: true });
     if (!gl) { console.warn('WebGL unavailable'); return { canvas, ok: false, set() {} }; }
     const vs = 'attribute vec2 p; varying vec2 v_uv; void main(){ v_uv=p*.5+.5; gl_Position=vec4(p,0.,1.); }';
     const compile = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error('[Sensy shader]', gl.getShaderInfoLog(s), src.split('\n').map((l, i) => (i + 1) + ': ' + l).join('\n')); } return s; };

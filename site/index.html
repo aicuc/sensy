@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>感官爽感 · 沉浸模拟馆</title>
-<meta name="description" content="基于感官爽感词库的 415 种沉浸式感官模拟：视觉、听觉、触觉、嗅觉、味觉、交互、空间与心理。" />
+<title>感官爽感 · 沉浸模拟馆 &amp; AI 五官开爽处方台</title>
+<meta name="description" content="把中国传媒大学摄影、录音、交互、空间美学中的 415 个专业学术词，变成五官立刻能体验的声画小世界与 AI 每日开爽指南。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="感官爽感 Sensy · 415 种五官爽感沉浸模拟馆 &amp; AI 今日爽方" />
+<meta property="og:description" content="输入你今天的状态，让 AI 用中传视听与多感官美学为你开出今日三联五官爽方，支持一键生成小红书 3:4 日签套图。" />
+<meta property="og:url" content="https://hicuc.com/" />
 <link rel="stylesheet" href="css/style.css" />
 <meta name="google-adsense-account" content="ca-pub-6786394054502154" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6786394054502154" crossorigin="anonymous"></script>
@@ -14,19 +18,59 @@
 <div id="home" class="view">
   <canvas id="home-bg"></canvas>
   <header class="hero">
-    <div class="hero-kicker">SENSORY PLEASURE LEXICON · 沉浸模拟馆</div>
+    <div class="hero-kicker">CUC MULTISENSORY AESTHETICS · 中传视听与五官美学实验室</div>
     <h1 class="hero-title"><span>感官</span><span>爽感</span></h1>
-    <p class="hero-sub">把 <b id="count-total">415</b> 个感官词，做成点开就能「感到」的小世界。<br/>建议戴耳机，在电脑或手机上用手指 / 鼠标去碰它们。</p>
+    <p class="hero-sub">把摄影光学、录音心理声学、游戏打击感与东方造园里的 <b id="count-total">415</b> 个专业学术词，做成点开就能「感到」的小世界与日常开爽说明书。</p>
+
+    <!-- Sensy 2.0: AI Today's Pleasure Prescription Station -->
+    <section class="rx-box" aria-label="今日怎么爽 AI 感官问诊台">
+      <div class="rx-head">
+        <div class="rx-badge">✦ 今日怎么爽 · AI 感官主理人问诊</div>
+        <span class="rx-sub">写下你今天的状态/天气/想去哪，AI 从 415 个专业感官词里为你定制「三联五官爽方」</span>
+      </div>
+
+      <div class="rx-pills-row">
+        <span class="rx-row-lbl">状态：</span>
+        <div class="rx-chips" id="rx-mood-chips"></div>
+      </div>
+      <div class="rx-pills-row">
+        <span class="rx-row-lbl">场景：</span>
+        <div class="rx-chips" id="rx-scene-chips"></div>
+      </div>
+
+      <form class="rx-form" id="rx-form">
+        <input
+          id="rx-input"
+          type="text"
+          maxlength="140"
+          placeholder="自由描述今天的情况（如：刚开完3小时会脑子发木，外面零下刮大风，今晚想宅家回血）…"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary rx-submit" id="rx-submit">AI 开今日爽方 ✦</button>
+      </form>
+
+      <div id="rx-result" class="rx-result hidden"></div>
+    </section>
+
+    <!-- 14-Day Featured Editorial Strip (for daily Xiaohongshu / WeChat topics) -->
+    <div class="daily-strip-wrap">
+      <div class="daily-strip-head">
+        <span>📅 每日一爽 · 14 日冬季科普精选（点进去右上角可一键生成小红书 3:4 套图）</span>
+      </div>
+      <div class="daily-strip" id="daily-strip"></div>
+    </div>
+
     <div class="hero-actions">
-      <button id="btn-random" class="btn-primary">随机感受一个 ✦</button>
-      <label class="search"><input id="search" type="search" placeholder="搜索：散景、回甘、Q弹、心流……" autocomplete="off" /></label>
+      <button id="btn-random" class="ui-btn hero-rand-btn">🎲 随机盲盒体验一个</button>
+      <label class="search"><input id="search" type="search" placeholder="在 415 词库中检索：蓝调时刻、回甘、段落感、声音调味、框景……" autocomplete="off" /></label>
     </div>
   </header>
+
   <nav id="sense-nav" class="sense-nav"></nav>
   <main id="lexicon" class="lexicon"></main>
   <footer class="foot">
-    <p>词条来自《感官爽感词库》（检索日期 2026-12-02）。“爽点”由术语含义与常见用途归纳，模拟仅为帮助理解的近似体验，偏好因人而异。</p>
-    <p>快捷键：体验页中 ← → 切换词条 · R 随机体验 · Esc 返回 · H 隐藏文字 · M 静音</p>
+    <p>词条源自《感官爽感词库》（涵盖影视摄影光学、录音空间声学、游戏交互人因、风味流变与东方造园美学）。模拟仅为辅助理解的近似通感体验，个人偏好因人而异。</p>
+    <p>快捷键：体验页中 ← → 切换词条 · R 随机体验 · P 生成小红书/公众号日签 · H 隐藏文字 · M 静音 · Esc 返回词库</p>
   </footer>
 </div>
 
@@ -34,23 +78,43 @@
   <div id="stage" class="stage"></div>
   <div class="ui-layer" id="ui">
     <div class="topbar">
-      <button class="ui-btn" id="btn-back" title="返回词库 (Esc)">← 词库</button>
+      <button class="ui-btn" id="btn-back" title="返回词库与AI问诊台 (Esc)">← 问诊与词库</button>
+      <button class="ui-btn hidden" id="btn-rx-next" title="切换到今日爽方下一味">下一味爽方 →</button>
       <div class="crumb" id="crumb"></div>
       <div class="top-right">
+        <button class="ui-btn ui-btn-accent" id="btn-poster" title="一键生成小红书 3:4 三联日签套图与文案 (P)">📸 生成日签套图</button>
         <button class="ui-btn" id="btn-rand-exp" title="随机感受一个 (R)">随机 ✦</button>
         <button class="ui-btn" id="btn-text" title="隐藏/显示文字 (H)">文</button>
         <button class="ui-btn" id="btn-mute" title="静音 (M)">声</button>
       </div>
     </div>
+
+    <button class="audio-unlock-pill hidden" id="audio-unlock-pill" type="button">
+      🔊 轻触画面开启通感音效
+    </button>
+
     <button class="nav-arrow left" id="btn-prev" title="上一个 (←)">‹</button>
     <button class="nav-arrow right" id="btn-next" title="下一个 (→)">›</button>
+
     <section class="card" id="card">
+      <div class="card-school" id="c-school"></div>
       <div class="card-meta"><span id="c-id"></span><span id="c-kind"></span></div>
       <h2 id="c-zh"></h2>
       <div class="c-en" id="c-en"></div>
       <p class="c-desc" id="c-desc"></p>
-      <details class="c-note"><summary>辨析与适用边界</summary><p id="c-note"></p><p class="c-src" id="c-src"></p></details>
+
+      <div class="c-guide">
+        <div class="c-guide-row"><span class="cg-tag">🏠 此刻复刻</span><span id="c-now"></span></div>
+        <div class="c-guide-row"><span class="cg-tag cg-trip">✈️ 满级现场</span><span id="c-trip"></span></div>
+      </div>
+
+      <div class="c-actions-row">
+        <button type="button" class="c-pair-btn" id="c-pair-btn" title="跳转体验跨感官叠Buff搭档词"></button>
+      </div>
+
+      <details class="c-note"><summary>专业辨析与参考来源</summary><p id="c-note"></p><p class="c-src" id="c-src"></p></details>
     </section>
+
     <div class="hint" id="hint"></div>
     <div class="caption" id="caption"></div>
   </div>
@@ -58,6 +122,8 @@
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/sensy-curated.js"></script>
+<script src="js/poster.js"></script>
 <script src="js/core.js"></script>
 <script src="scenes/visual-light.js"></script>
 <script src="scenes/visual-tech.js"></script>
