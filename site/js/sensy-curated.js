@@ -458,6 +458,114 @@
     }
   };
 
+  /* 6. 24-SKU Per-Scene Sensory Pleasure Goods Catalog (routed via stats.hicuc.com/go/<sku>) */
+  const SENSORY_GOODS = {
+    'woodwick-candle': { zh: 'WoodWick 噼啪木芯蜡烛', en: 'WoodWick Crackling Candle', tagZh: '2200K暖火+壁炉白噪音', tagEn: '2200K flame + hearth crackle' },
+    'sunset-lamp': { zh: '2200K 落日光学投影氛围灯', en: '2200K Golden-Hour Sunset Lamp', tagZh: '一秒把卧室变黄金/蓝调时刻', tagEn: 'Instant golden-hour rim light' },
+    'prism-crystal': { zh: 'K9 光学分光三棱镜水晶', en: 'K9 Optical Dispersion Prism', tagZh: '桌面投射真实彩虹火彩焦散', tagEn: 'Cast real rainbow fire & caustics' },
+    'tyndall-mist': { zh: '丁达尔光束水雾香薰机', en: 'Tyndall-Beam Ultrasonic Diffuser', tagZh: '看得见的琥珀体积光束', tagEn: 'Visible volumetric amber light beam' },
+    'oled-lightbar': { zh: '屏幕声光同步拾音氛围灯带', en: 'Screen-Sync RGB Ambient Lightbar', tagZh: '暗室沉浸高动态流光溢彩', tagEn: 'HDR dark-room immersion glow' },
+    'anc-headphones': { zh: '旗舰主动降噪空间音频耳机', en: 'Flagship ANC Spatial Headphones', tagZh: '一键开启深海级空间消音结界', tagEn: 'Instant 3D binaural quiet bubble' },
+    'singing-bowl': { zh: '尼泊尔手工铜磬颂钵音疗组', en: 'Hand-Hammered Tibetan Singing Bowl', tagZh: '8秒绵长泛音给大脑做声波SPA', tagEn: '8s overtone resonance brain bath' },
+    'vinyl-speaker': { zh: '复古黑胶木质暖声音箱', en: 'Warm Retro Vinyl Bluetooth Speaker', tagZh: '温润模拟声染色与律动包络', tagEn: 'Warm analog harmonic coloration' },
+    'asmr-earpick': { zh: '鹅毛绒助眠采耳舒缓套装', en: 'Goose-Down ASMR Ear Tingle Kit', tagZh: '头皮发麻的微距酥痒放松', tagEn: 'Visceral scalp-tingling ASMR relief' },
+    'mech-keypad': { zh: '客制化清脆段落轴试轴键盘', en: 'Tactile-Bump Mechanical Switch Pad', tagZh: '指尖咔哒确认感治好一切内耗', tagEn: 'Crisp tactile-bump dopamine clicks' },
+    'edc-slider': { zh: 'CNC 金属磁力棘轮解压推牌', en: 'CNC Magnetic Detent Fidget Slider', tagZh: '精密刻度卡点与丝滑阻尼手感', tagEn: 'Precision magnetic detents & damping' },
+    'cashmere-blanket': { zh: '软糯羊绒感雪尼尔沙发盖毯', en: 'Ultra-Plush Cashmere-Feel Throw', tagZh: '云朵级微绒触感温柔裹住全身', tagEn: 'Velvety warm cloud-like wrap' },
+    'cooling-pillow': { zh: '冰丝凝露凉感眼罩/记忆枕', en: 'Cool-to-Touch Gel Silk Eye Mask', tagZh: '贴肤瞬间降温3℃的清爽抚慰', tagEn: 'Instant cool-touch thermal relief' },
+    'stress-squishy': { zh: '高顺应慢回弹流体减压球', en: 'Slow-Rebound High-Compliance Ball', tagZh: '捏下柔顺贴合松手Q弹回位', tagEn: 'Addictive compliant squeeze & bounce' },
+    'petrichor-diffuser': { zh: '「雨后潮土/冷杉」沙龙香薰', en: 'Petrichor & Rain-Pine Reed Diffuser', tagZh: '把雷雨后森林氧气搬进书房', tagEn: 'After-rain forest earth & pine air' },
+    'sandalwood-incense': { zh: '天然老山檀香非遗线香礼盒', en: 'Aged Mysore Sandalwood Incense Set', tagZh: '沉稳木质尾调构筑静心结界', tagEn: 'Deep woody base notes & calm trail' },
+    'brulee-torch': { zh: '法式焦糖布丁烤碗+喷枪套装', en: 'Crème Brûlée Torch & Ramekin Kit', tagZh: '在家亲手敲碎琥珀琉璃焦糖壳', tagEn: 'Crack glassy caramelized sugar at home' },
+    'lava-chocolate': { zh: '比利时72%爆浆流心黑巧礼盒', en: '72% Belgian Molten Truffle Chocolates', tagZh: '咬破薄壳瞬间丝滑暖浆涌出', tagEn: 'Crisp shell into silky molten center' },
+    'soda-maker': { zh: '冰镇气泡水机+锤目纹水晶杯', en: 'Sparkling Soda Maker & Hammered Glass', tagZh: '阳光焦散光网配炸裂绵密气泡', tagEn: 'Dazzling caustics + crisp carbonation' },
+    'oolong-tea': { zh: '高香回甘凤凰单丛/岩茶品鉴盒', en: 'High-Mountain Huigan Oolong Sampler', tagZh: '微涩之后喉间涌上持久清甜', tagEn: 'Lingering sweet aftertaste & floral aroma' },
+    'spicy-snack': { zh: '汉源贡椒酥脆麻辣锅巴解馋包', en: 'Sichuan Pepper Crispy Rice Crackers', tagZh: '50Hz椒麻酥颤+咔嚓声学暴击', tagEn: '50Hz sanshool tingle + loud crunch' },
+    'zen-garden': { zh: '桌面枯山水白沙框景禅意摆件', en: 'Desktop Zen Sand Garden & Frame', tagZh: '一沙一石亲手耙出东方留白意境', tagEn: 'Rake tranquil Wabi-sabi waves at desk' },
+    'dougong-kit': { zh: '宋式古建斗拱全木榫卯模型', en: 'Classical Dougong Wooden Joinery Kit', tagZh: '零胶水严丝合缝咬合的秩序爽感', tagEn: 'Glue-free precision interlocking joinery' },
+    'hotspring-stay': { zh: '山林雪景私汤/园林框景美宿', en: 'Snow-Forest Hot Spring & Garden Stays', tagZh: '周末去满级现场全身五官大回血', tagEn: 'Full-immersion weekend sensory retreat' }
+  };
+
+  const SUB_GOODS = {
+    '视觉·自然光影': ['sunset-lamp', 'tyndall-mist'],
+    '视觉·色彩与构图': ['sunset-lamp', 'prism-crystal'],
+    '视觉·显示与沉浸技术': ['oled-lightbar', 'anc-headphones'],
+    '视觉·动态艺术与视觉语言': ['oled-lightbar', 'edc-slider'],
+    '视觉·材质与程序视觉': ['prism-crystal', 'soda-maker'],
+    '听觉与音乐·空间声音与还原': ['anc-headphones', 'vinyl-speaker'],
+    '听觉与音乐·声音制作与特效': ['anc-headphones', 'singing-bowl'],
+    '听觉与音乐·声景、细节声与心理反应': ['asmr-earpick', 'woodwick-candle'],
+    '听觉与音乐·旋律、和声与情绪结构': ['vinyl-speaker', 'anc-headphones'],
+    '听觉与音乐·节奏与身体律动': ['vinyl-speaker', 'edc-slider'],
+    '听觉与音乐·音色与音质形容': ['vinyl-speaker', 'singing-bowl'],
+    '触觉与身体·按压、旋转和动作反馈': ['mech-keypad', 'edc-slider'],
+    '触觉与身体·表面与材料手感': ['cashmere-blanket', 'stress-squishy'],
+    '触觉与身体·身体舒适与情境': ['cashmere-blanket', 'cooling-pillow'],
+    '嗅觉·自然与清新气息': ['petrichor-diffuser', 'tyndall-mist'],
+    '嗅觉·柔软与温暖气息': ['woodwick-candle', 'cashmere-blanket'],
+    '嗅觉·深度与质地气息': ['sandalwood-incense', 'woodwick-candle'],
+    '嗅觉·气味的空间与时间': ['sandalwood-incense', 'petrichor-diffuser'],
+    '味觉与口感·味觉和风味结构': ['oolong-tea', 'lava-chocolate'],
+    '味觉与口感·咬断、咀嚼与结构': ['brulee-torch', 'spicy-snack'],
+    '味觉与口感·流动、融化与多汁': ['lava-chocolate', 'soda-maker'],
+    '味觉与口感·温度、化学感受与香气生成': ['soda-maker', 'brulee-torch'],
+    '交互与游戏·游戏反馈': ['mech-keypad', 'edc-slider'],
+    '交互与游戏·动态手感': ['edc-slider', 'stress-squishy'],
+    '交互与游戏·界面反馈': ['mech-keypad', 'oled-lightbar'],
+    '交互与游戏·直接操控': ['edc-slider', 'dougong-kit'],
+    '空间与多感官·园林与景观': ['zen-garden', 'hotspring-stay'],
+    '空间与多感官·空间氛围': ['sunset-lamp', 'woodwick-candle'],
+    '空间与多感官·跨感官组合': ['tyndall-mist', 'singing-bowl'],
+    '空间与多感官·沉浸艺术': ['oled-lightbar', 'prism-crystal'],
+    '空间与多感官·体感影院': ['oled-lightbar', 'anc-headphones'],
+    '心理与审美·专注与投入': ['anc-headphones', 'zen-garden'],
+    '心理与审美·审美意境': ['zen-garden', 'sandalwood-incense'],
+    '心理与审美·亲切与温暖': ['woodwick-candle', 'cashmere-blanket'],
+    '心理与审美·复杂情绪': ['vinyl-speaker', 'lava-chocolate'],
+    '心理与审美·强烈情绪': ['hotspring-stay', 'oled-lightbar'],
+    '心理与审美·参与与满足': ['dougong-kit', 'brulee-torch'],
+    '心理与审美·欣赏与理解': ['dougong-kit', 'prism-crystal'],
+    '心理与审美·记忆与理解': ['vinyl-speaker', 'sandalwood-incense']
+  };
+
+  function resolveSceneGoods(item) {
+    const hay = (item.zh + ' ' + item.en + ' ' + item.desc).toLowerCase();
+    let skus = null;
+    if (/焦散|水波|清澈|气泡|碳酸|冰镇/.test(hay)) skus = ['soda-maker', 'prism-crystal'];
+    else if (/丁达尔|体积光|雾|氤氲/.test(hay)) skus = ['tyndall-mist', 'sunset-lamp'];
+    else if (/蓝调|Hygge|温馨安适|围炉|壁炉|烛/.test(hay)) skus = ['woodwick-candle', 'cashmere-blanket'];
+    else if (/黄金时刻|夕阳|晚霞|逆光|轮廓光/.test(hay)) skus = ['sunset-lamp', 'woodwick-candle'];
+    else if (/火彩|色散|彩虹|晶体|折射/.test(hay)) skus = ['prism-crystal', 'sunset-lamp'];
+    else if (/asmr|耳语|头皮|颅内/.test(hay)) skus = ['asmr-earpick', 'anc-headphones'];
+    else if (/颂钵|泛音|钟声|余韵|幽玄/.test(hay)) skus = ['singing-bowl', 'sandalwood-incense'];
+    else if (/段落感|点击感|键|清脆确认/.test(hay)) skus = ['mech-keypad', 'edc-slider'];
+    else if (/刻度|阻尼|棘轮|顿帧|打击感/.test(hay)) skus = ['edc-slider', 'mech-keypad'];
+    else if (/凉感|清凉|降温|薄荷/.test(hay)) skus = ['cooling-pillow', 'soda-maker'];
+    else if (/天鹅绒|绒感|羊绒|毛毯|柔软/.test(hay)) skus = ['cashmere-blanket', 'woodwick-candle'];
+    else if (/回弹|顺应|Q弹|揉捏/.test(hay)) skus = ['stress-squishy', 'lava-chocolate'];
+    else if (/雨后|潮土|森林|青草|海风/.test(hay)) skus = ['petrichor-diffuser', 'tyndall-mist'];
+    else if (/檀|木质|焚香|沉香|尾调/.test(hay)) skus = ['sandalwood-incense', 'singing-bowl'];
+    else if (/外脆|外酥|焦糖|美拉德/.test(hay)) skus = ['brulee-torch', 'lava-chocolate'];
+    else if (/流心|即化|奶油|丝滑口|绵密/.test(hay)) skus = ['lava-chocolate', 'brulee-torch'];
+    else if (/麻感|辣|良性受虐|酥脆/.test(hay)) skus = ['spicy-snack', 'soda-maker'];
+    else if (/回甘|茶|生津|鲜味/.test(hay)) skus = ['oolong-tea', 'zen-garden'];
+    else if (/框景|借景|侘寂|留白|枯山/.test(hay)) skus = ['zen-garden', 'dougong-kit'];
+    else skus = SUB_GOODS[item.cat + '·' + item.sub] || ['woodwick-candle', 'sunset-lamp'];
+
+    return skus.map((sku) => {
+      const g = SENSORY_GOODS[sku] || SENSORY_GOODS['woodwick-candle'];
+      return {
+        id: sku,
+        zh: g.zh,
+        en: g.en,
+        tagZh: g.tagZh,
+        tagEn: g.tagEn,
+        urlZh: `https://stats.hicuc.com/go/${sku}?site=sensy&entry=${item.id}&lang=zh`,
+        urlEn: `https://stats.hicuc.com/go/${sku}?site=sensy&entry=${item.id}&lang=en`
+      };
+    });
+  }
+
   function enrich(item) {
     if (!item) return null;
     const key = item.cat + '·' + item.sub;
@@ -470,6 +578,7 @@
     const star = STAR_OVERRIDES[item.id] || {};
     const hook = star.hook || `为什么「${item.zh}」会让人本能地觉得这么爽？${school.replace(/^[^\s]+\s/, '')}给出了答案`;
     const cen = CAT_EN[item.cat] || CAT_EN['视觉'];
+    const goods = resolveSceneGoods(item);
     return {
       id: item.id,
       school,
@@ -479,7 +588,8 @@
       trip: star.trip || base.trip,
       tripEn: cen.trip,
       pairId: star.pair === item.id ? 'S001' : (star.pair || base.pair || 'S002'),
-      hook
+      hook,
+      goods
     };
   }
 
@@ -564,7 +674,8 @@
         school: isEn ? ex.schoolEn : ex.school,
         why: isEn ? `${raw.en} (${raw.zh}) resets sensory fatigue through curated contrast and tactile presence.` : raw.desc,
         action: isEn ? (scene === 'travel' ? ('Destination: ' + ex.tripEn) : ex.nowEn) : (scene === 'travel' ? ('满级现场：' + ex.trip) : ex.now),
-        trip: isEn ? ex.tripEn : ex.trip
+        trip: isEn ? ex.tripEn : ex.trip,
+        goods: ex.goods
       };
     });
 

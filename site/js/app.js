@@ -191,7 +191,8 @@
               cat: raw.cat,
               school: isEn() ? ex.schoolEn : ex.school,
               why: it.why || (isEn() ? raw.en : raw.desc),
-              action: it.action || (isEn() ? ex.nowEn : ex.now)
+              action: it.action || (isEn() ? ex.nowEn : ex.now),
+              goods: ex.goods
             };
           });
           renderRxResult({
@@ -234,7 +235,15 @@
           const c = catOf(it.cat);
           const mainT = isEn() ? it.en : it.zh;
           const subT = isEn() ? it.zh : it.en;
-          return `<button type="button" class="rx-card" data-id="${it.id}" style="--c:${c.color}">
+          const ex = CURATED ? CURATED.enrich(byId[it.id]) : null;
+          const gList = it.goods || (ex && ex.goods) || [];
+          const goodsLinks = gList.map((g) => {
+            const gName = isEn() ? g.en : g.zh;
+            const gTip = isEn() ? g.tagEn : g.tagZh;
+            const gUrl = isEn() ? g.urlEn : g.urlZh;
+            return `<a class="rx-good-a" href="${escapeHtml(gUrl)}" target="_blank" rel="noopener sponsored" title="${escapeHtml(gTip)}">🛍️ ${escapeHtml(gName)} ↗</a>`;
+          }).join('');
+          return `<div class="rx-card" role="button" tabindex="0" data-id="${it.id}" style="--c:${c.color};cursor:pointer">
             <div>
               <div class="rx-role">${escapeHtml(it.role)}</div>
               <div class="rx-school">${escapeHtml(it.school)}</div>
@@ -242,16 +251,18 @@
               <div class="rx-en">${escapeHtml(subT)}</div>
               <p class="rx-why">${escapeHtml(it.why)}</p>
               <div class="rx-act">👉 ${escapeHtml(it.action)}</div>
+              ${goodsLinks ? `<div class="rx-shop-row">${goodsLinks}</div>` : ''}
             </div>
             <span class="rx-go">${isEn() ? `Launch Simulation (${it.id}) →` : `进入声画体验 (${it.id}) →`}</span>
-          </button>`;
+          </div>`;
         }).join('')}
       </div>
       <p class="rx-ritual">✨ ${escapeHtml(rx.ritual)}</p>
     `;
 
     box.querySelectorAll('.rx-card').forEach((cardBtn) => {
-      cardBtn.onclick = () => {
+      cardBtn.onclick = (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest('a.rx-good-a')) return;
         activeRxQueue = queueIds;
         go(cardBtn.dataset.id, true);
       };
@@ -322,6 +333,19 @@
     $('#c-desc').textContent = d.desc;
     $('#c-now').textContent = ex ? (isEn() ? ex.nowEn : ex.now) : '';
     $('#c-trip').textContent = ex ? (isEn() ? ex.tripEn : ex.trip) : '';
+    if ($('#lbl-c-now')) $('#lbl-c-now').textContent = isEn() ? '🏠 Try Now' : '🏠 此刻复刻';
+    if ($('#lbl-c-trip')) $('#lbl-c-trip').textContent = isEn() ? '✈️ Best Spot' : '✈️ 满级现场';
+    if ($('#lbl-c-shop')) $('#lbl-c-shop').textContent = isEn() ? '🛍️ Feel It IRL' : '🛍️ 开爽好物';
+
+    const goodsEl = $('#c-goods');
+    if (goodsEl && ex && Array.isArray(ex.goods)) {
+      goodsEl.innerHTML = ex.goods.map((g) => {
+        const nm = isEn() ? g.en : g.zh;
+        const tip = isEn() ? g.tagEn : g.tagZh;
+        const href = isEn() ? g.urlEn : g.urlZh;
+        return `<a class="c-good-pill" href="${escapeHtml(href)}" target="_blank" rel="noopener sponsored" title="${escapeHtml(tip)}">${escapeHtml(nm)} ↗</a>`;
+      }).join('');
+    }
 
     const pairBtn = $('#c-pair-btn');
     if (ex && byId[ex.pairId]) {

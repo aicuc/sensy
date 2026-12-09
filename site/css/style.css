@@ -185,6 +185,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .c-guide-row{font-size:12.5px;line-height:1.55;color:#ded9cf;display:flex;align-items:baseline;gap:7px}
 .cg-tag{flex:0 0 auto;font-size:11px;font-weight:600;color:#ffe2a8;background:rgba(255,226,168,.12);padding:1px 7px;border-radius:6px}
 .cg-tag.cg-trip{color:#ff9fb8;background:rgba(255,159,184,.12)}
+.cg-tag.cg-shop{color:#8ff7e9;background:rgba(111,240,224,.13)}
+.c-goods-wrap{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.c-good-pill{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;
+  border:1px solid rgba(255,226,168,.36);background:rgba(255,226,168,.1);
+  color:#ffe8b8;font-size:11.5px;text-decoration:none;transition:all .18s;
+}
+.c-good-pill:hover{background:#ffe2a8;color:#11131a;border-color:#ffe2a8;font-weight:600}
+.rx-shop-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rx-good-a{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(111,240,224,.32);background:rgba(111,240,224,.09);
+  color:#a8fbf0;font-size:11px;text-decoration:none;transition:all .16s;
+}
+.rx-good-a:hover{background:#7eeadf;color:#0e1118;font-weight:600}
 
 .c-actions-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .c-pair-btn{border:1px solid rgba(149,224,166,.32);background:rgba(149,224,166,.1);color:#bdf2c9;border-radius:999px;padding:4px 11px;font-size:11.5px;transition:all .18s}
