@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>感官爽感 · 沉浸模拟馆 &amp; AI 五官开爽处方台</title>
+  <link rel="canonical" href="https://hicuc.com/" />
 <meta name="description" content="把中国传媒大学摄影、录音、交互、空间美学中的 415 个专业学术词，变成五官立刻能体验的声画小世界与 AI 每日开爽指南。" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="感官爽感 Sensy · 415 种五官爽感沉浸模拟馆 &amp; AI 今日爽方" />
@@ -18,9 +19,16 @@
 <div id="home" class="view">
   <canvas id="home-bg"></canvas>
   <header class="hero">
-    <div class="hero-kicker">CUC MULTISENSORY AESTHETICS · 中传视听与五官美学实验室</div>
-    <h1 class="hero-title"><span>感官</span><span>爽感</span></h1>
-    <p class="hero-sub">把摄影光学、录音心理声学、游戏打击感与东方造园里的 <b id="count-total">415</b> 个专业学术词，做成点开就能「感到」的小世界与日常开爽说明书。</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+      <div class="hero-kicker" id="hero-kicker">CUC MULTISENSORY AESTHETICS · 中传视听与五官美学实验室</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="ui-btn" href="atlas/" style="text-decoration:none;font-size:12px;padding:6px 12px" id="link-atlas">📖 415 百科图谱</a>
+        <a class="ui-btn" href="commercial.html" style="text-decoration:none;font-size:12px;padding:6px 12px;color:#ffe2a8;border-color:rgba(255,226,168,.35)" id="link-b2b">💼 机构授权 · 品牌联名</a>
+        <button type="button" class="ui-btn" id="btn-lang" style="font-size:12px;padding:6px 12px">🌐 EN</button>
+      </div>
+    </div>
+    <h1 class="hero-title" id="hero-title"><span>感官</span><span>爽感</span></h1>
+    <p class="hero-sub" id="hero-sub">把摄影光学、录音心理声学、游戏打击感与东方造园里的 <b id="count-total">415</b> 个专业学术词，做成点开就能「感到」的小世界与日常开爽说明书。</p>
 
     <!-- Sensy 2.0: AI Today's Pleasure Prescription Station -->
     <section class="rx-box" aria-label="今日怎么爽 AI 感官问诊台">
@@ -83,6 +91,7 @@
       <div class="crumb" id="crumb"></div>
       <div class="top-right">
         <button class="ui-btn ui-btn-accent" id="btn-poster" title="一键生成小红书 3:4 三联日签套图与文案 (P)">📸 生成日签套图</button>
+        <button class="ui-btn" id="btn-lang-exp" title="Switch Language 中文 / EN">🌐 EN</button>
         <button class="ui-btn" id="btn-rand-exp" title="随机感受一个 (R)">随机 ✦</button>
         <button class="ui-btn" id="btn-text" title="隐藏/显示文字 (H)">文</button>
         <button class="ui-btn" id="btn-mute" title="静音 (M)">声</button>

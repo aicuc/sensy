@@ -6,6 +6,16 @@
   const byId = {}; DATA.forEach((d, i) => { byId[d.id] = d; d._i = i; });
   function escapeHtml(s) { return String(s || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+  /* ---------------- I18N (ZH / EN) ---------------- */
+  let currentLang = 'zh';
+  try {
+    if (/[?&]lang=en\b/i.test(location.search)) currentLang = 'en';
+    else if (/[?&]lang=zh\b/i.test(location.search)) currentLang = 'zh';
+    else if (localStorage.getItem('_sensy_lang')) currentLang = localStorage.getItem('_sensy_lang');
+    else if (!/^zh\b/i.test(navigator.language || 'zh')) currentLang = 'en';
+  } catch (e) {}
+  const isEn = () => currentLang === 'en';
+
   /* ---------------- HOME: LEXICON & NAV ---------------- */
   let filterCat = null, query = '';
   $('#count-total').textContent = DATA.length;
@@ -13,8 +23,14 @@
   function renderNav() {
     const nav = $('#sense-nav');
     const counts = {}; DATA.forEach((d) => (counts[d.cat] = (counts[d.cat] || 0) + 1));
-    nav.innerHTML = `<button class="sense-tab ${!filterCat ? 'on' : ''}" data-c="" style="--c:#f3efe8"><div class="g">全</div><div class="n">全部感官</div><div class="k">${DATA.length} 词</div></button>` +
-      CATS.map((c) => `<button class="sense-tab ${filterCat === c.name ? 'on' : ''}" data-c="${c.name}" style="--c:${c.color}"><div class="g">${c.glyph}</div><div class="n">${c.name}</div><div class="k">${counts[c.name] || 0} 词</div></button>`).join('');
+    const allLbl = isEn() ? 'All Senses' : '全部感官';
+    const unitLbl = isEn() ? '' : ' 词';
+    nav.innerHTML = `<button class="sense-tab ${!filterCat ? 'on' : ''}" data-c="" style="--c:#f3efe8"><div class="g">${isEn() ? 'All' : '全'}</div><div class="n">${allLbl}</div><div class="k">${DATA.length}${unitLbl}</div></button>` +
+      CATS.map((c) => {
+        const ce = (CURATED && CURATED.CAT_EN && CURATED.CAT_EN[c.name]) || {};
+        const nm = isEn() ? (ce.name || c.name) : c.name;
+        return `<button class="sense-tab ${filterCat === c.name ? 'on' : ''}" data-c="${c.name}" style="--c:${c.color}"><div class="g">${c.glyph}</div><div class="n">${nm}</div><div class="k">${counts[c.name] || 0}${unitLbl}</div></button>`;
+      }).join('');
     nav.querySelectorAll('.sense-tab').forEach((b) => b.onclick = () => {
       filterCat = b.dataset.c || null; renderNav(); renderLexicon();
       const top = $('#lexicon').getBoundingClientRect().top + window.scrollY - 110;
@@ -39,8 +55,11 @@
       if (!items.length) return;
       const subs = [];
       items.forEach((d) => { let s = subs.find((x) => x.name === d.sub); if (!s) subs.push((s = { name: d.sub, items: [] })); s.items.push(d); });
-      html += `<section class="cat-block" style="--c:${c.color}"><div class="cat-head"><div class="g">${c.glyph}</div><div><h3>${c.name}</h3><p>${c.blurb} · ${items.length} 词</p></div></div>` +
-        subs.map((s) => `<div class="sub-block"><div class="sub-title">${s.name}</div><div class="chips">${s.items.map((d) => `<button class="chip" data-id="${d.id}" title="${escapeHtml(d.desc)}"><span class="z">${d.zh}</span><span class="e">${escapeHtml(d.en)}</span></button>`).join('')}</div></div>`).join('') +
+      const ce = (CURATED && CURATED.CAT_EN && CURATED.CAT_EN[c.name]) || {};
+      const catTitle = isEn() ? `${ce.name || c.name} · ${c.name}` : c.name;
+      const catBlurb = isEn() ? `${ce.blurb || c.blurb} · ${items.length} entries` : `${c.blurb} · ${items.length} 词`;
+      html += `<section class="cat-block" style="--c:${c.color}"><div class="cat-head"><div class="g">${c.glyph}</div><div><h3>${catTitle}</h3><p>${catBlurb}</p></div></div>` +
+        subs.map((s) => `<div class="sub-block"><div class="sub-title">${s.name}</div><div class="chips">${s.items.map((d) => `<button class="chip" data-id="${d.id}" title="${escapeHtml(d.desc)}"><span class="z">${isEn() ? escapeHtml(d.en) : d.zh}</span><span class="e">${isEn() ? (d.id + ' · ' + d.zh) : escapeHtml(d.en)}</span></button>`).join('')}</div></div>`).join('') +
         `</section>`;
     });
     root.innerHTML = html || `<div class="empty">没有找到「${escapeHtml(query)}」相关的感觉，试试在上方让 AI 帮你开今日爽方？</div>`;
@@ -75,10 +94,10 @@
     if (!CURATED || !$('#rx-mood-chips')) return;
     const renderChips = () => {
       $('#rx-mood-chips').innerHTML = CURATED.MOOD_CHIPS.map((m) =>
-        `<button type="button" class="rx-chip ${selectedMood === m.id ? 'on' : ''}" data-mood="${m.id}">${m.label}</button>`
+        `<button type="button" class="rx-chip ${selectedMood === m.id ? 'on' : ''}" data-mood="${m.id}">${isEn() ? (m.labelEn || m.label) : m.label}</button>`
       ).join('');
       $('#rx-scene-chips').innerHTML = CURATED.SCENE_CHIPS.map((s) =>
-        `<button type="button" class="rx-chip ${selectedScene === s.id ? 'on' : ''}" data-scene="${s.id}">${s.label}</button>`
+        `<button type="button" class="rx-chip ${selectedScene === s.id ? 'on' : ''}" data-scene="${s.id}">${isEn() ? (s.labelEn || s.label) : s.label}</button>`
       ).join('');
 
       $('#rx-mood-chips').querySelectorAll('.rx-chip').forEach((b) => {
@@ -127,7 +146,7 @@
     const text = ($('#rx-input').value || '').trim();
     const btn = $('#rx-submit');
     rxSeed++;
-    const localRx = CURATED.localPrescribe({ text, mood: selectedMood, scene: selectedScene, shuffleSeed: rxSeed });
+    const localRx = CURATED.localPrescribe({ text, mood: selectedMood, scene: selectedScene, shuffleSeed: rxSeed, lang: currentLang });
 
     // Show instant local prescription first (or loading state when user submitted custom text for AI)
     if (!preferAi && !text) {
@@ -136,7 +155,7 @@
     }
 
     btn.disabled = true;
-    btn.textContent = 'AI 正在调配五官爽方…';
+    btn.textContent = isEn() ? 'Curating Sensory Rx…' : 'AI 正在调配五官爽方…';
     renderRxResult(localRx, true);
 
     try {
@@ -149,6 +168,7 @@
           text,
           mood: selectedMood,
           scene: selectedScene,
+          lang: currentLang,
           candidates: buildCandidatePool(localRx, text)
         }),
         signal: ctrl.signal
@@ -157,7 +177,9 @@
       if (res.ok) {
         const aiData = await res.json();
         if (aiData && Array.isArray(aiData.items) && aiData.items.length >= 3) {
-          const roles = ['主感官开爽', '颅内听觉伴侣', '现实落地回血'];
+          const roles = isEn()
+            ? ['Primary Visual Reset', 'Psychoacoustic Companion', 'Tactile & Flavor Grounding']
+            : ['主感官开爽', '颅内听觉伴侣', '现实落地回血'];
           const mergedItems = aiData.items.slice(0, 3).map((it, idx) => {
             const raw = byId[it.id] || byId[localRx.items[idx].id];
             const ex = CURATED.enrich(raw);
@@ -167,9 +189,9 @@
               zh: raw.zh,
               en: raw.en,
               cat: raw.cat,
-              school: ex.school,
-              why: it.why || raw.desc,
-              action: it.action || ex.now
+              school: isEn() ? ex.schoolEn : ex.school,
+              why: it.why || (isEn() ? raw.en : raw.desc),
+              action: it.action || (isEn() ? ex.nowEn : ex.now)
             };
           });
           renderRxResult({
@@ -186,7 +208,7 @@
       renderRxResult(localRx);
     } finally {
       btn.disabled = false;
-      btn.textContent = 'AI 开今日爽方 ✦';
+      btn.textContent = isEn() ? 'Get AI Sensory Rx ✦' : 'AI 开今日爽方 ✦';
     }
   }
 
@@ -195,8 +217,8 @@
     box.classList.remove('hidden');
     const queueIds = rx.items.map((x) => x.id);
     const badgeTxt = isStreamingAi
-      ? 'AI 感官主理人正在结合你的描述深层定制…'
-      : (rx.source === 'ai' ? '✦ AI 感官主理人定制处方' : '⚡ 多感官图谱速配处方');
+      ? (isEn() ? 'AI Curator is tailoring your multisensory triad…' : 'AI 感官主理人正在结合你的描述深层定制…')
+      : (rx.source === 'ai' ? (isEn() ? '✦ AI Curator Bespoke Rx' : '✦ AI 感官主理人定制处方') : (isEn() ? '⚡ Instant Sensory Graph Rx' : '⚡ 多感官图谱速配处方'));
 
     box.innerHTML = `
       <div class="rx-res-top">
@@ -204,22 +226,24 @@
           <span>${escapeHtml(rx.title)}</span>
           <span class="rx-ai-tag">${escapeHtml(badgeTxt)}</span>
         </div>
-        <button type="button" class="ui-btn ui-btn-accent" id="rx-play-all">▶ 开启三联连爽漫游</button>
+        <button type="button" class="ui-btn ui-btn-accent" id="rx-play-all">${isEn() ? '▶ Start 3-Scene Journey' : '▶ 开启三联连爽漫游'}</button>
       </div>
-      <p class="rx-diag"><strong>中传视听诊断：</strong>${escapeHtml(rx.diagnosis)}</p>
+      <p class="rx-diag"><strong>${isEn() ? 'Sensory Diagnosis: ' : '中传视听诊断：'}</strong>${escapeHtml(rx.diagnosis)}</p>
       <div class="rx-cards">
         ${rx.items.map((it) => {
           const c = catOf(it.cat);
+          const mainT = isEn() ? it.en : it.zh;
+          const subT = isEn() ? it.zh : it.en;
           return `<button type="button" class="rx-card" data-id="${it.id}" style="--c:${c.color}">
             <div>
               <div class="rx-role">${escapeHtml(it.role)}</div>
               <div class="rx-school">${escapeHtml(it.school)}</div>
-              <div class="rx-zh">${escapeHtml(it.zh)}</div>
-              <div class="rx-en">${escapeHtml(it.en)}</div>
+              <div class="rx-zh">${escapeHtml(mainT)}</div>
+              <div class="rx-en">${escapeHtml(subT)}</div>
               <p class="rx-why">${escapeHtml(it.why)}</p>
               <div class="rx-act">👉 ${escapeHtml(it.action)}</div>
             </div>
-            <span class="rx-go">进入声画体验 (${it.id}) →</span>
+            <span class="rx-go">${isEn() ? `Launch Simulation (${it.id}) →` : `进入声画体验 (${it.id}) →`}</span>
           </button>`;
         }).join('')}
       </div>
@@ -288,19 +312,23 @@
   function fillCard(d) {
     const c = catOf(d.cat);
     const ex = CURATED ? CURATED.enrich(d) : null;
+    const ce = (CURATED && CURATED.CAT_EN && CURATED.CAT_EN[d.cat]) || {};
     $('#exp').style.setProperty('--c', c.color);
-    $('#crumb').innerHTML = `<b>${c.glyph}</b>${d.cat} · ${d.sub}`;
-    $('#c-school').textContent = ex ? ex.school : d.cat;
+    $('#crumb').innerHTML = `<b>${c.glyph}</b>${isEn() ? (ce.name || d.cat) : (d.cat + ' · ' + d.sub)}`;
+    $('#c-school').textContent = ex ? (isEn() ? ex.schoolEn : ex.school) : d.cat;
     $('#c-id').textContent = d.id; $('#c-kind').textContent = d.kind;
-    $('#c-zh').textContent = d.zh; $('#c-en').textContent = d.en;
+    $('#c-zh').textContent = isEn() ? d.en : d.zh;
+    $('#c-en').textContent = isEn() ? d.zh : d.en;
     $('#c-desc').textContent = d.desc;
-    $('#c-now').textContent = ex ? ex.now : '';
-    $('#c-trip').textContent = ex ? ex.trip : '';
+    $('#c-now').textContent = ex ? (isEn() ? ex.nowEn : ex.now) : '';
+    $('#c-trip').textContent = ex ? (isEn() ? ex.tripEn : ex.trip) : '';
 
     const pairBtn = $('#c-pair-btn');
     if (ex && byId[ex.pairId]) {
       const p = byId[ex.pairId];
-      pairBtn.textContent = `🔗 通感搭档：${p.zh} (${p.id}) ↗`;
+      pairBtn.textContent = isEn()
+        ? `🔗 Synesthesia Pair: ${p.en} (${p.id}) ↗`
+        : `🔗 通感搭档：${p.zh} (${p.id}) ↗`;
       pairBtn.onclick = () => go(p.id, true);
       pairBtn.classList.remove('hidden');
     } else {
@@ -312,7 +340,9 @@
     if (activeRxQueue && activeRxQueue.includes(d.id)) {
       const idx = activeRxQueue.indexOf(d.id);
       const nextId = activeRxQueue[(idx + 1) % activeRxQueue.length];
-      rxNextBtn.textContent = `爽方 (${idx + 1}/${activeRxQueue.length}) · 下一味：${byId[nextId].zh} →`;
+      rxNextBtn.textContent = isEn()
+        ? `Rx (${idx + 1}/${activeRxQueue.length}) · Next: ${byId[nextId].en} →`
+        : `爽方 (${idx + 1}/${activeRxQueue.length}) · 下一味：${byId[nextId].zh} →`;
       rxNextBtn.onclick = () => go(nextId, true);
       rxNextBtn.classList.remove('hidden');
     } else {
@@ -422,5 +452,51 @@
   function poke() { $('#exp').classList.remove('ui-idle'); clearTimeout(idleT); idleT = setTimeout(() => $('#exp').classList.add('ui-idle'), 5500); }
   ['pointermove', 'pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { if (currentId) poke(); }));
 
-  renderNav(); renderDailyStrip(); initRxStation(); renderLexicon(); route();
+  function applyLangChrome() {
+    document.documentElement.lang = isEn() ? 'en' : 'zh-CN';
+    document.body.classList.toggle('lang-en', isEn());
+    if ($('#btn-lang')) $('#btn-lang').textContent = isEn() ? '🌐 中文' : '🌐 EN';
+    if ($('#btn-lang-exp')) $('#btn-lang-exp').textContent = isEn() ? '🌐 中' : '🌐 EN';
+    if ($('#hero-kicker')) $('#hero-kicker').textContent = isEn()
+      ? 'CUC MULTISENSORY AESTHETICS LAB · 415 INTERACTIVE SIMULATIONS'
+      : 'CUC MULTISENSORY AESTHETICS · 中传视听与五官美学实验室';
+    if ($('#hero-title')) $('#hero-title').innerHTML = isEn()
+      ? '<span>Sensy</span><span>Atlas</span>'
+      : '<span>感官</span><span>爽感</span>';
+    if ($('#hero-sub')) $('#hero-sub').innerHTML = isEn()
+      ? `Turn <b>${DATA.length}</b> academic terms from cinematography optics, psychoacoustics, game haptics, flavor rheology &amp; classical garden framing into interactive 60fps WebGL + WebAudio worlds.`
+      : `把摄影光学、录音心理声学、游戏打击感与东方造园里的 <b id="count-total">${DATA.length}</b> 个专业学术词，做成点开就能「感到」的小世界与日常开爽说明书。`;
+    if ($('#link-atlas')) $('#link-atlas').textContent = isEn() ? '📖 415 Encyclopedia' : '📖 415 百科图谱';
+    if ($('#link-b2b')) $('#link-b2b').textContent = isEn() ? '💼 White-Label & Brand Partners' : '💼 机构授权 · 品牌联名';
+    if ($('.rx-badge')) $('.rx-badge').textContent = isEn() ? '✦ Today’s Sensory Rx · AI Pleasure Curator' : '✦ 今日怎么爽 · AI 感官主理人问诊';
+    if ($('.rx-sub')) $('.rx-sub').textContent = isEn()
+      ? 'Describe your mood, weather, or weekend plan — AI prescribes a bespoke 3-sense reset from 415 terms'
+      : '写下你今天的状态/天气/想去哪，AI 从 415 个专业感官词里为你定制「三联五官爽方」';
+    if ($('#rx-input')) $('#rx-input').placeholder = isEn()
+      ? 'Describe how today feels (e.g., brain-fried after 3 hours of Zoom calls on a freezing evening, want a cozy reset at home)…'
+      : '自由描述今天的情况（如：刚开完3小时会脑子发木，外面零下刮大风，今晚想宅家回血）…';
+    if ($('#rx-submit') && !$('#rx-submit').disabled) $('#rx-submit').textContent = isEn() ? 'Get AI Sensory Rx ✦' : 'AI 开今日爽方 ✦';
+    if ($('#btn-random')) $('#btn-random').textContent = isEn() ? '🎲 Surprise Me (Random)' : '🎲 随机盲盒体验一个';
+    if ($('#search')) $('#search').placeholder = isEn()
+      ? 'Search 415 sensations: Blue hour, Water caustics, Tactile bump, ASMR, Petrichor, Hygge…'
+      : '在 415 词库中检索：蓝调时刻、回甘、段落感、声音调味、框景……';
+    if ($('#btn-back')) $('#btn-back').textContent = isEn() ? '← Atlas & AI Rx' : '← 问诊与词库';
+    if ($('#btn-poster')) $('#btn-poster').textContent = isEn() ? '📸 Export 3:4 Cards' : '📸 生成日签套图';
+    if ($('#audio-unlock-pill')) $('#audio-unlock-pill').textContent = isEn() ? '🔊 Tap canvas to enable spatial audio' : '🔊 轻触画面开启通感音效';
+  }
+
+  function toggleLang() {
+    currentLang = isEn() ? 'zh' : 'en';
+    try { localStorage.setItem('_sensy_lang', currentLang); } catch (e) {}
+    applyLangChrome();
+    renderNav();
+    initRxStation();
+    renderLexicon();
+    if (!$('#rx-result').classList.contains('hidden')) runPrescription(false);
+    if (currentId && byId[currentId]) fillCard(byId[currentId]);
+  }
+  if ($('#btn-lang')) $('#btn-lang').onclick = toggleLang;
+  if ($('#btn-lang-exp')) $('#btn-lang-exp').onclick = toggleLang;
+
+  applyLangChrome(); renderNav(); renderDailyStrip(); initRxStation(); renderLexicon(); route();
 })();

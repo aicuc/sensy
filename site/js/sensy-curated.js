@@ -392,20 +392,31 @@
 
   /* 5. Mood & Scene Quick Chips for Home AI Prescription Bar */
   const MOOD_CHIPS = [
-    { id: 'overloaded', label: '🧠 脑雾过载', kw: '加班 开会 脑子木 PPT 累 疲惫 头痛 信息爆炸' },
-    { id: 'anxious', label: '⚡ 紧绷焦虑', kw: '焦虑 烦躁 压力 内耗 睡不着 心慌 赶进度' },
-    { id: 'cold', label: '🥶 冬日阴冷', kw: '冷 刮风 下雪 冬天 手脚冰凉 阴天 降温' },
-    { id: 'numb', label: '😶 无聊麻木', kw: '无聊 麻木 没劲 摸鱼 发呆 提不起神 困' },
-    { id: 'creative', label: '💡 急需灵感', kw: '灵感 创作 审美 拍照 写稿 设计 卡壳' },
-    { id: 'sleep', label: '🌙 深夜难眠', kw: '失眠 深夜 晚上 助眠 放松 安静 睡前' }
+    { id: 'overloaded', label: '🧠 脑雾过载', labelEn: '🧠 Brain Fog', kw: '加班 开会 脑子木 PPT 累 疲惫 头痛 信息爆炸' },
+    { id: 'anxious', label: '⚡ 紧绷焦虑', labelEn: '⚡ Tense & Wired', kw: '焦虑 烦躁 压力 内耗 睡不着 心慌 赶进度' },
+    { id: 'cold', label: '🥶 冬日阴冷', labelEn: '🥶 Chilly & Drained', kw: '冷 刮风 下雪 冬天 手脚冰凉 阴天 降温' },
+    { id: 'numb', label: '😶 无聊麻木', labelEn: '😶 Under-stimulated', kw: '无聊 麻木 没劲 摸鱼 发呆 提不起神 困' },
+    { id: 'creative', label: '💡 急需灵感', labelEn: '💡 Need Spark', kw: '灵感 创作 审美 拍照 写稿 设计 卡壳' },
+    { id: 'sleep', label: '🌙 深夜难眠', labelEn: '🌙 Late-Night Calm', kw: '失眠 深夜 晚上 助眠 放松 安静 睡前' }
   ];
 
   const SCENE_CHIPS = [
-    { id: 'desk', label: '💻 工位回血' },
-    { id: 'home', label: '🛋️ 窝在家里' },
-    { id: 'commute', label: '🚇 通勤路上' },
-    { id: 'travel', label: '✈️ 周末出游' }
+    { id: 'desk', label: '💻 工位回血', labelEn: '💻 At My Desk' },
+    { id: 'home', label: '🛋️ 窝在家里', labelEn: '🛋️ Cozy at Home' },
+    { id: 'commute', label: '🚇 通勤路上', labelEn: '🚇 On Commute' },
+    { id: 'travel', label: '✈️ 周末出游', labelEn: '✈️ Weekend Escape' }
   ];
+
+  const CAT_EN = {
+    '视觉': { name: 'Visual Optics', blurb: 'Light, color, caustics, HDR & shader aesthetics', school: '🎬 Cinematography & Visual Optics', now: 'Dim overhead lights for 60s, observe rim-light and color temperature contrast around your window or desk.', trip: 'Twilight coastal boardwalk, art museum skylight hall, or mountain mist overlook' },
+    '听觉与音乐': { name: 'Audio & Psychoacoustics', blurb: 'Spatial soundstage, ASMR, groove & overtone resonance', school: '🎚️ Psychoacoustics & Spatial Audio', now: 'Put on headphones, close your eyes for 60s, and trace the 3D distance and decay tail of each sound source.', trip: 'Concert hall pipe organ, bamboo forest rain pavilion, or vinyl listening bar' },
+    '触觉与身体': { name: 'Touch & Haptics', blurb: 'Tactile bumps, velvet damping, compliance & thermal comfort', school: '🕹️ Haptic Human Factors & Material Design', now: 'Step away from flat glass for 90s: slowly press a mechanical switch or feel warm ceramic and plush knit textures.', trip: 'Custom mechanical keyboard studio, hot spring bath, or artisan pottery workshop' },
+    '嗅觉': { name: 'Olfactory', blurb: 'Petrichor, wood-wick accords, top-heart-base trails', school: '🌿 Olfactory Storytelling & Aroma Architecture', now: 'Inhale slowly for 4s and exhale for 6s over freshly brewed coffee, citrus peel, or rain-washed air.', trip: 'After-rain pine forest trail, botanical conservatory, or cedarwood teahouse' },
+    '味觉与口感': { name: 'Taste & Mouthfeel', blurb: 'Crisp-molten contrast, sweet aftertaste, umami & effervescence', school: '🍵 Flavor Chemistry & Oral Rheology', now: 'Pause distractions before your next sip or bite: focus on the 0.3s fracture crunch, temperature contrast, and lingering finish.', trip: 'Artisan pastry bakery, traditional oolong tea room, or coastal seafood market' },
+    '交互与游戏': { name: 'Game Feel & Micro-UX', blurb: 'Hitstop, screen shake, juice & direct manipulation', school: '🎮 Game Design & Interactive Juice Lab', now: 'Drag, flick, and tap rapidly inside this simulation to feel how 50ms of hitstop and spring physics create agency.', trip: 'Interactive new-media art exhibition or arcade retro-controller museum' },
+    '空间与多感官': { name: 'Space & Framing', blurb: 'Classical garden framed views, refuge & synesthesia', school: '🏯 Spatial Framing & Environmental Aesthetics', now: 'Step two meters back from a window or doorway so the frame crops the outside view like a living cinema screen.', trip: 'Suzhou/Kyoto classical framed gardens, cliffside sea-view cafe, or planetarium dome' },
+    '心理与审美': { name: 'Mind & Aesthetics', blurb: 'Flow state, Hygge, Wabi-sabi, awe & aha moments', school: '🧠 Aesthetic Psychology & Media Immersion', now: 'Turn off notifications for 3 minutes, light a single 2200K warm lamp, and let your attention rest without multitasking.', trip: 'Snowy cabin fireplace retreat, ancient temple courtyard, or stargazing plateau' }
+  };
 
   /* Curated mood×scene prescription pools ensuring cross-sensory triad variety */
   const MOOD_POOLS = {
@@ -458,11 +469,15 @@
     };
     const star = STAR_OVERRIDES[item.id] || {};
     const hook = star.hook || `为什么「${item.zh}」会让人本能地觉得这么爽？${school.replace(/^[^\s]+\s/, '')}给出了答案`;
+    const cen = CAT_EN[item.cat] || CAT_EN['视觉'];
     return {
       id: item.id,
       school,
+      schoolEn: cen.school,
       now: star.now || base.now,
+      nowEn: cen.now,
       trip: star.trip || base.trip,
+      tripEn: cen.trip,
       pairId: star.pair === item.id ? 'S001' : (star.pair || base.pair || 'S002'),
       hook
     };
@@ -532,7 +547,10 @@
     const id2 = pickFrom(pool.audio, chosen);
     const id3 = pickFrom(scene === 'desk' ? ['S241', 'S363', 'S309', 'S381'] : pool.body, chosen);
 
-    const roles = ['主感官开爽 · 视觉/空间', '颅内伴侣 · 听觉声景', '落地回血 · 躯体/味嗅'];
+    const isEn = opts && opts.lang === 'en';
+    const roles = isEn
+      ? ['Primary Visual / Spatial Reset', 'Psychoacoustic Companion', 'Tactile & Flavor Grounding']
+      : ['主感官开爽 · 视觉/空间', '颅内伴侣 · 听觉声景', '落地回血 · 躯体/味嗅'];
     const ids = [id1, id2, id3];
     const items = ids.map((id, idx) => {
       const raw = byId[id] || DATA[idx];
@@ -543,12 +561,31 @@
         zh: raw.zh,
         en: raw.en,
         cat: raw.cat,
-        school: ex.school,
-        why: raw.desc,
-        action: scene === 'travel' ? ('满级现场：' + ex.trip) : ex.now,
-        trip: ex.trip
+        school: isEn ? ex.schoolEn : ex.school,
+        why: isEn ? `${raw.en} (${raw.zh}) resets sensory fatigue through curated contrast and tactile presence.` : raw.desc,
+        action: isEn ? (scene === 'travel' ? ('Destination: ' + ex.tripEn) : ex.nowEn) : (scene === 'travel' ? ('满级现场：' + ex.trip) : ex.now),
+        trip: isEn ? ex.tripEn : ex.trip
       };
     });
+
+    if (isEn) {
+      const sceneLabelEn = { desk: '3-Min Desk Reset', home: 'Zero-Cost Cozy Tonight', commute: 'Headphone Sanctuary', travel: 'Weekend Sensory Escape' }[scene] || 'Bespoke Multisensory Rx';
+      const diagEn = {
+        overloaded: 'Dense screens drained your directed prefrontal attention. Your visual and auditory cortex need low-load soft fascination and warm tactile grounding.',
+        anxious: 'Your sympathetic nervous system is hovering on alert. Crisp, predictable physical feedback and clear spatial refuge boundaries restore calm fastest.',
+        cold: 'Low temperatures heighten thermal alliesthesia—making 2200K amber light, acoustic warmth, and rich mouthfeel feel ten times more rewarding right now.',
+        numb: 'Repetitive routines dulled your sensory threshold. A 50ms high-contrast transient crunch paired with cross-modal synesthesia re-ignites dopamine.',
+        creative: 'Creative blocks happen when one sensory channel stalls. Classical garden framing and cross-sensory transposition instantly unlock fresh perspective.',
+        sleep: 'Racing late-night thoughts need a gentle sensory ramp-down: shift color temperature, room acoustics, and touch simultaneously into low-frequency warmth.'
+      }[mood] || 'A balanced triad across optics, psychoacoustics, and tactile human factors.';
+      return {
+        source: 'local',
+        title: `${sceneLabelEn} · 3-Step Sensory Rx`,
+        diagnosis: diagEn,
+        ritual: `3-Min Ritual: Open [${items[0].en}] for 30s visual reset → put on headphones for [${items[1].en}] → replicate [${items[2].en}] tonight.`,
+        items
+      };
+    }
 
     const sceneLabel = { desk: '工位 3 分钟微回血', home: '今晚宅家零成本松弛', commute: '通勤路上耳机结界', travel: '周末逃离满级寻爽' }[scene] || '今日定制五官处方';
 
@@ -566,6 +603,7 @@
     localPrescribe,
     DAILY_EDITORIAL_14,
     MOOD_CHIPS,
-    SCENE_CHIPS
+    SCENE_CHIPS,
+    CAT_EN
   };
 })();
