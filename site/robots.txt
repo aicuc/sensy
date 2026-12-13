@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /commercial.html
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://hicuc.com/sitemap.xml

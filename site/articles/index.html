@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>视听与多感官美学深度科学专栏 (18 篇原创长文) | 感官爽感 Sensy</title>
+<link rel="canonical" href="https://hicuc.com/articles/" />
+<meta name="description" content="系统梳理影视摄影光学、录音空间心理声学、游戏触觉人因工程、跨感官风味流变学与东方古典造园美学的 18 篇深度原创科普长文专栏。" />
+<meta name="google-adsense-account" content="ca-pub-6786394054502154" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6786394054502154" crossorigin="anonymous"></script>
+<script defer src="https://stats.hicuc.com/sdk.js" data-site="sensy"></script>
+<style>
+:root {
+  --bg: #0b0d14;
+  --surface: #121622;
+  --surface-2: #181d2c;
+  --border: rgba(255, 226, 168, 0.16);
+  --text: #ece8e0;
+  --muted: #a6a196;
+  --accent: #ffe2a8;
+  --accent-blue: #8cc5ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.82;
+  font-size: 16.5px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 13, 20, 0.92);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+.brand span { color: var(--accent); }
+.nav-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.nav-links a { color: #d8d3c8; }
+.nav-links a:hover { color: var(--accent); text-decoration: none; }
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+.wide-container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+.crumb {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.cat-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 226, 168, 0.1);
+  border: 1px solid rgba(255, 226, 168, 0.28);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+h1 {
+  font-family: "Songti SC", "Noto Serif SC", Georgia, serif;
+  font-size: clamp(26px, 3.8vw, 36px);
+  line-height: 1.38;
+  color: #fff;
+  margin: 0 0 12px;
+}
+.en-sub {
+  font-size: 15px;
+  color: var(--accent-blue);
+  margin-bottom: 18px;
+  font-family: Georgia, serif;
+}
+.meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+  padding-bottom: 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.09);
+  margin-bottom: 28px;
+}
+.abstract-box {
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  padding: 18px 22px;
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 32px;
+  color: #ded9ce;
+  font-size: 15.5px;
+}
+article h2 {
+  font-size: 21px;
+  color: #fff5e2;
+  margin: 38px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 226, 168, 0.12);
+}
+article p {
+  margin: 0 0 18px;
+  color: #e4dfd5;
+  text-align: justify;
+}
+.table-wrap {
+  overflow-x: auto;
+  margin: 28px 0 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.table-cap {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  color: #fff;
+  background: rgba(255, 226, 168, 0.06);
+  font-weight: 600;
+}
+.sandbox-cta {
+  margin: 36px 0;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(26, 46, 86, 0.55), rgba(38, 29, 18, 0.65));
+  border: 1px solid rgba(255, 226, 168, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.sandbox-cta strong { display: block; font-size: 17px; color: #fff; margin-bottom: 4px; }
+.sandbox-cta span { font-size: 14px; color: #cfc9bc; }
+.cta-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #12141e !important;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none !important;
+}
+.refs-box {
+  margin-top: 40px;
+  padding: 20px 22px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.refs-box h3 { margin: 0 0 10px; font-size: 15px; color: #dcd6ca; }
+.refs-box li { margin-bottom: 6px; }
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.art-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 20px;
+  transition: border-color .2s, transform .2s;
+  color: var(--text);
+}
+.art-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.art-card h3 {
+  font-size: 17px;
+  line-height: 1.45;
+  color: #fff;
+  margin: 8px 0 10px;
+}
+.art-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.65;
+}
+.site-footer {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 34px 20px 50px;
+  background: #080a10;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.foot-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.foot-links a { color: #cfc9bc; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="brand" href="/">感官爽感 <span>Sensy</span> · 视听与多感官美学馆</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="/">交互模拟馆</a>
+      <a href="/articles/">深度科学专栏 (18)</a>
+      <a href="/about.html">关于我们</a>
+      <a href="/privacy.html">隐私政策</a>
+      <a href="/terms.html">服务条款</a>
+      <a href="/contact.html">联系我们</a>
+    </nav>
+  </div>
+</header>
+<main class="wide-container">
+  <span class="cat-pill">MULTISENSORY SCIENCE JOURNAL · 深度原创科普专刊</span>
+  <h1>视听与多感官美学深度科学专栏</h1>
+  <p style="color:#cfc9bc;max-width:780px;margin-bottom:30px">
+    为什么傍晚日落后的 25 分钟深蓝天色能平复视觉皮层？为什么声音频率能改变黑咖啡的苦甜度？为什么按动段落轴与敲碎焦糖壳能瞬间释放精神压力？本专栏从大气光学、心理声学、触觉人因学、口腔流变学与环境心理学五大交叉学科出发，为你系统拆解日常“生理级愉悦”背后的科学机制与零成本生活复刻指南。
+  </p>
+  <div class="related-grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+    <a class="art-card" href="/articles/blue-hour-optics-and-color-psychology.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">影视摄影与照明光学</span>
+        <span style="font-size:12px;color:var(--muted)">S002 · 8 min</span>
+      </div>
+      <h3>蓝调时刻（Blue Hour）的物理光学与色温心理学：为什么日落后 25 分钟的 9000K×2200K 能让视觉皮层深度放松</h3>
+      <p>从瑞利散射与平流层臭氧查普曼带（Chappuis Band）的吸收光谱出发，拆解日落后第 15 至 40 分钟天空呈现深海钴蓝色的物理成因，以及它与室内 2200K 琥珀暖光构成互补色张力时的视网膜与自主神经放松机制。</p>
+    </a>
+<a class="art-card" href="/articles/water-caustics-and-soft-fascination.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">数字媒体渲染光学与知觉心理学</span>
+        <span style="font-size:12px;color:var(--muted)">S019 · 7 min</span>
+      </div>
+      <h3>水面焦散（Water Caustics）与软性迷恋：自然折射光网如何修复现代人的定向注意力疲劳</h3>
+      <p>解析正午阳光穿过微风涟漪或玻璃杯水波时，在池底与桌面汇聚出的动态金色网格（焦散包络线）的几何光学原理，并结合环境心理学注意力恢复理论（ART），阐明凝视焦散光纹为何能温和消除脑雾。</p>
+    </a>
+<a class="art-card" href="/articles/bokeh-and-film-halation-aesthetics.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">影视摄影与镜头物理</span>
+        <span style="font-size:12px;color:var(--muted)">S014 · 7 min</span>
+      </div>
+      <h3>焦外散景（Bokeh）与胶片光晕（Halation）：镜头球差与乳剂散射如何塑造画面的呼吸感</h3>
+      <p>区分“浅景深虚化程度”与“散景光斑品质（Bokeh Quality）”的光学差异，剖析球面像差校正与电影胶片片基红光反射（Halation）如何消解数码影像的干涩锐利感。</p>
+    </a>
+<a class="art-card" href="/articles/tyndall-effect-and-crepuscular-rays.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">大气光学与空间建筑美学</span>
+        <span style="font-size:12px;color:var(--muted)">S004 · 7 min</span>
+      </div>
+      <h3>丁达尔效应与云隙光（Crepuscular Rays）：气溶胶散射如何把无形光线雕琢成空间建筑</h3>
+      <p>从胶体米氏散射（Mie Scattering）与透视灭点几何学解析森林晨雾光柱、古建筑高窗光束与云隙光的形成条件，探讨“可见光路”为何能瞬间赋予普通房间神圣静谧的空间秩序。</p>
+    </a>
+<a class="art-card" href="/articles/spatial-psychoacoustics-and-shimmer-reverb.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">录音艺术与空间心理声学</span>
+        <span style="font-size:12px;color:var(--muted)">S209 · 8 min</span>
+      </div>
+      <h3>空间心理声学导论：从古殿卷积混响（Convolution Reverb）到闪烁混响（Shimmer）的颅内空间感</h3>
+      <p>拆解人类双耳如何在闭眼状态下仅凭 15 毫秒内的早期反射声“听”出房间大小与墙体材质，并解析环境音乐大师 Brian Eno 与 Daniel Lanois 发明的「闪烁混响」为何能营造出失重漂浮般的空灵快感。</p>
+    </a>
+<a class="art-card" href="/articles/pink-noise-spectrum-and-sleep-acoustics.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">心理声学与睡眠神经科学</span>
+        <span style="font-size:12px;color:var(--muted)">S219 · 7 min</span>
+      </div>
+      <h3>粉红噪音（1/f 频谱）与听觉掩蔽：为什么大雨和松涛比纯白噪音更助眠？</h3>
+      <p>解析白噪音、粉红噪音与布朗噪音在功率谱密度（PSD）与人耳等倍频程感知上的本质区别，说明为何自然界瀑布、细雨与风吹树叶全部遵循 1/f 粉红频谱定律。</p>
+    </a>
+<a class="art-card" href="/articles/sonic-seasoning-crossmodal-flavor.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">跨感官知觉与风味心理学</span>
+        <span style="font-size:12px;color:var(--muted)">S381 · 7 min</span>
+      </div>
+      <h3>声音调味（Sonic Seasoning）：牛津跨感官实验室发现的“换首歌让黑咖啡变甜”神经机制</h3>
+      <p>解读牛津大学实验心理学家 Charles Spence 的跨感官饮食物理学（Gastrophysics）经典实验：不加一粒糖，仅通过切换高频清脆钢琴与低频浑厚铜管乐，为何能让受试者舌尖品尝到的甜度与苦度发生 10% 以上的真实偏移。</p>
+    </a>
+<a class="art-card" href="/articles/foley-acoustics-and-binaural-asmr.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">电影录音与近场声学</span>
+        <span style="font-size:12px;color:var(--muted)">S134 · 7 min</span>
+      </div>
+      <h3>拟音艺术（Foley）与双耳人头录音：电影声音师如何用微距声学唤醒头皮酥麻感</h3>
+      <p>揭秘电影工业百年拟音棚里的材质声学魔法，解析双耳仿真人头录音（HRTF）如何突破普通立体声平面限制，在耳机中重建毫米级耳畔呼吸、书页摩挲与踩雪脆响的跨感官触觉错觉。</p>
+    </a>
+<a class="art-card" href="/articles/tactile-bump-and-haptic-force-curves.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">交互设计、工业手感与触觉人因工程</span>
+        <span style="font-size:12px;color:var(--muted)">S241 · 8 min</span>
+      </div>
+      <h3>段落感（Tactile Bump）与力-位移曲线：为什么按圆珠笔、机械轴与相机快门如此解压？</h3>
+      <p>从材料屈曲失稳（Snap-through Buckling）与指尖帕西尼氏小体（Pacinian Corpuscles）的高频机械感受器特性出发，深度拆解清脆物理按键蓄力、突破临界峰值、瞬间塌陷归零的毫秒级爽感力学公式。</p>
+    </a>
+<a class="art-card" href="/articles/hitstop-and-game-feel-juice.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">游戏交互设计与打击感人因学</span>
+        <span style="font-size:12px;color:var(--muted)">S363 · 7 min</span>
+      </div>
+      <h3>顿帧（Hitstop）与多汁反馈（Juice）：0.05 秒的画面静止如何欺骗大脑产生千钧一发的打击重量</h3>
+      <p>解析电子游戏动作设计大师樱井政博与《街头霸王》系列奉为圭臬的「顿帧（Hitstop）」法则，揭示为什么完全流畅的 60 帧动画反而轻飘无力，而精确到 3–7 帧的受击定格能调动人类动量守恒直觉。</p>
+    </a>
+<a class="art-card" href="/articles/thermal-alliesthesia-and-nordic-hygge.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">热生理心理学与居家环境设计</span>
+        <span style="font-size:12px;color:var(--muted)">S257 · 8 min</span>
+      </div>
+      <h3>状态依赖的温度愉悦（Thermal Alliesthesia）与 Hygge：为什么冷夜钻进热被窝比恒温空调爽十倍？</h3>
+      <p>基于法国生理学家 Michel Cabanac 提出的「变境愉悦（Alliesthesia）」假说，解释为什么全年 23℃ 恒温写字楼让人昏昏欲睡，而外冷内暖、局部温差与 2200K 低位暖光才是激发人类热快感的终极配方。</p>
+    </a>
+<a class="art-card" href="/articles/oral-rheology-crispy-and-molten-contrast.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">食品口腔流变学与多感官风味科学</span>
+        <span style="font-size:12px;color:var(--muted)">S325 · 7 min</span>
+      </div>
+      <h3>外脆内软与流心爆浆：食品口腔流变学（Oral Rheology）如何计算人类最上瘾的口感反差</h3>
+      <p>为什么全世界最受欢迎的美食（法式焦糖炖蛋、冰糖葫芦、现烤流心牛角包、脆皮生煎）全都长着相似的力学结构？从玻璃态脆裂声发射与非牛顿流体黏度突变揭开口感爽感的底层密码。</p>
+    </a>
+<a class="art-card" href="/articles/umami-synergy-and-retronasal-olfaction.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">分子味觉生理与风味化学</span>
+        <span style="font-size:12px;color:var(--muted)">S302 · 7 min</span>
+      </div>
+      <h3>鲜味协同（1+1=8）与鼻后嗅觉：为什么番茄炖牛腩、菌菇配火腿能鲜到掉眉毛？</h3>
+      <p>从人类舌尖 T1R1/T1R3 鲜味受体的“捕蝇草变构铰链模型”揭示谷氨酸与核苷酸相遇时鲜度放大 7–8 倍的分子生物学真相，并厘清鼻前闻香与吞咽吐气时“鼻后嗅觉（回甘余韵）”的神经差异。</p>
+    </a>
+<a class="art-card" href="/articles/petrichor-geosmin-and-forest-terpenes.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">大气嗅觉化学与演化心理学</span>
+        <span style="font-size:12px;color:var(--muted)">S262 · 7 min</span>
+      </div>
+      <h3>雨后土香（Petrichor）与森林木质调：土臭素如何以十亿分之五浓度唤醒人类演化记忆</h3>
+      <p>追溯澳洲科学家命名的「Petrichor（石之血/雨后泥土清香）」背后的三大分子来源，结合 MIT 高速摄像雨滴气溶胶实验，解读为什么人类鼻子对土臭素（Geosmin）的灵敏度甚至超越鲨鱼闻血。</p>
+    </a>
+<a class="art-card" href="/articles/prospect-refuge-theory-and-cozy-spaces.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">建筑空间心理学与演化景观学</span>
+        <span style="font-size:12px;color:var(--muted)">S366 · 7 min</span>
+      </div>
+      <h3>眺望与庇护理论（Prospect-Refuge Theory）：为什么咖啡馆和酒店最抢手的永远是“靠墙临窗角座”？</h3>
+      <p>解读英国地理美学家 Jay Appleton 提出的经典空间理论：剖析“背后有实墙包裹、头顶有低檐庇护、眼前有开阔远景”的空间几何比例为何能同时满足人类侦察机遇与规避偷袭的双重本能。</p>
+    </a>
+<a class="art-card" href="/articles/classical-garden-framed-and-borrowed-scenery.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">东方古典造园与视觉构图美学</span>
+        <span style="font-size:12px;color:var(--muted)">S384 · 8 min</span>
+      </div>
+      <h3>框景（Framed View）与借景（Borrowed Scenery）：中国古典造园如何用一扇花窗重构人类视觉注意力</h3>
+      <p>从明代计成《园冶》“巧于因借，精在体宜”切入，剖析苏州园林与江南古寺如何利用月洞门、空窗与回廊暗框裁切杂乱现实，把十里湖山与四时天光“无偿借入”方寸斗室。</p>
+    </a>
+<a class="art-card" href="/articles/komorebi-fractals-and-sensory-micro-rituals.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">自然分形几何与日常心流微仪式</span>
+        <span style="font-size:12px;color:var(--muted)">S003 · 8 min</span>
+      </div>
+      <h3>木漏日（Komorebi）、自然分形维数（D≈1.35）与日常五官微仪式：在算法时代夺回知觉主权</h3>
+      <p>为什么阳光穿过层叠树叶洒在地上的碎金光斑（木漏日）比严整的现代写字楼几何线条更养眼？结合俄勒冈大学物理学家 Richard Taylor 的分形流畅性研究与心流心理学，构建一套每天 5 分钟的五官复位实践手册。</p>
+    </a>
+<a class="art-card" href="/articles/golden-hour-rayleigh-and-rim-lighting.html">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="cat-pill" style="margin-bottom:4px">影视摄影与自然照明学</span>
+        <span style="font-size:12px;color:var(--muted)">S001 · 7 min</span>
+      </div>
+      <h3>黄金时刻（Golden Hour）与低角度侧逆光：为什么日落前 40 分钟随手一拍都是电影感？</h3>
+      <p>解析太阳仰角低于 10° 时大气质量数（Air Mass）成倍增加所引发的长路径光谱滤光效应，探讨 3200K 柔和琥珀侧逆光为何能消除面部生硬阴影、点亮发丝轮廓光并调节傍晚情绪节律。</p>
+    </a>
+
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-links">
+      <a href="/">首页 · 415 感官模拟馆</a>
+      <a href="/articles/">视听与多感官科学专栏</a>
+      <a href="/about.html">关于我们 (About)</a>
+      <a href="/privacy.html">隐私与 Cookie 政策 (Privacy Policy)</a>
+      <a href="/terms.html">使用条款与免责声明 (Terms)</a>
+      <a href="/contact.html">联系我们 (Contact)</a>
+    </div>
+    <div>© 2026 Sensy Multisensory Aesthetics Lab (hicuc.com). 原创视听光学、心理声学、触觉人因与空间美学知识科普平台。本站内容仅供科学文化与审美教育参考，不构成医疗诊断建议。</div>
+  </div>
+</footer>
+</body>
+</html>

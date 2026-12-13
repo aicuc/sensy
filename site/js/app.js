@@ -338,7 +338,7 @@
     if ($('#lbl-c-shop')) $('#lbl-c-shop').textContent = isEn() ? '🛍️ Feel It IRL' : '🛍️ 开爽好物';
 
     const goodsEl = $('#c-goods');
-    if (goodsEl && ex && Array.isArray(ex.goods)) {
+    if (!window.HICUC_REVIEW_MODE && goodsEl && ex && Array.isArray(ex.goods)) {
       goodsEl.innerHTML = ex.goods.map((g) => {
         const nm = isEn() ? g.en : g.zh;
         const tip = isEn() ? g.tagEn : g.tagZh;
